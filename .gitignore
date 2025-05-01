@@ -1,0 +1,12 @@
+
+.idea/
+
+.RData
+
+.Rproj.user
+
+data/
+
+old/
+
+*.Rproj

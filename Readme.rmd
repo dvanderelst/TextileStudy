@@ -15,6 +15,8 @@ library(tidyverse)
 
 # Intro
 
+Paper: *Preference Stability for Various Textiles within and between Domestic Cats and Implications for Clinical Applications*
+
 This repository contains the raw and preprocessed data, as well as the code to run Dirichlet regression models to analyze the proportion of time cats spent on different textiles over three days. The data preprocessing is done in the script `data_prep.R`, and the model fitting is done in the scripts `run_model.R`, `run_model_loop.R`, and `run_random_model.R
 
 # Data format

@@ -11,6 +11,9 @@ Readme
 
 # 1 Intro
 
+Paper: *Preference Stability for Various Textiles within and between
+Domestic Cats and Implications for Clinical Applications*
+
 This repository contains the raw and preprocessed data, as well as the
 code to run Dirichlet regression models to analyze the proportion of
 time cats spent on different textiles over three days. The data

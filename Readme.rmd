@@ -1,12 +1,12 @@
 ---
-title: "ReadMe"
+title: "Readme"
 output:
   html_document: default
   pdf_document: default
 date: "`r Sys.Date()`"
 ---
 
-```{r, echo=FALSE}
+```{r, echo=FALSE, include=FALSE}
 library(skimr)
 library(tidyverse)
 ```

@@ -1,0 +1,47 @@
+
+Call:
+DirichReg(formula = comp ~ 1, data = day_data, model = "alternative", base = base)
+
+Standardized Residuals:
+                   Min       1Q   Median       3Q     Max
+floor          -2.7450  -0.3816   0.1889   1.0339  1.2503
+absorbant_pad  -0.8576  -0.8010  -0.2679   0.6809  3.9272
+blanket        -0.4369  -0.4369  -0.3847  -0.3255  0.2425
+cardboard      -0.4426  -0.4426  -0.1096   0.1263  0.6905
+towel          -0.5645  -0.5346  -0.4233  -0.2441  2.4836
+
+MEAN MODELS:
+------------------------------------------------------------------
+Coefficients for variable no. 1: floor
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)   2.2101     0.3017   7.325 2.39e-13 ***
+------------------------------------------------------------------
+Coefficients for variable no. 2: absorbant_pad
+- variable omitted (reference category) -
+------------------------------------------------------------------
+Coefficients for variable no. 3: blanket
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -1.3150     0.3766  -3.492  0.00048 ***
+------------------------------------------------------------------
+Coefficients for variable no. 4: cardboard
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -1.2895     0.3762  -3.428 0.000608 ***
+------------------------------------------------------------------
+Coefficients for variable no. 5: towel
+            Estimate Std. Error z value Pr(>|z|)  
+(Intercept)  -0.8184     0.3661  -2.235   0.0254 *
+------------------------------------------------------------------
+
+PRECISION MODEL:
+------------------------------------------------------------------
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)   1.9024     0.2684   7.087 1.37e-12 ***
+------------------------------------------------------------------
+Significance codes: 0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Log-likelihood: 200.1 on 5 df (51 BFGS + 1 NR Iterations)
+AIC: -390.3, BIC: -387.4
+Number of Observations: 13
+Links: Logit (Means) and Log (Precision)
+Parametrization: alternative
+

@@ -1,0 +1,47 @@
+
+Call:
+DirichReg(formula = comp ~ 1, data = day_data, model = "alternative", base = base)
+
+Standardized Residuals:
+                   Min       1Q   Median       3Q     Max
+floor          -2.7333  -0.1467   0.4323   0.8579  1.1942
+absorbant_pad  -0.7048  -0.5231  -0.4053   0.0160  5.7227
+blanket        -0.5789  -0.4690  -0.3865  -0.3265  6.0961
+cardboard      -0.7419  -0.3743  -0.2937   0.0720  0.5890
+towel          -0.6026  -0.4968  -0.3406  -0.0570  1.7624
+
+MEAN MODELS:
+------------------------------------------------------------------
+Coefficients for variable no. 1: floor
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)   3.8964     0.3038   12.83   <2e-16 ***
+------------------------------------------------------------------
+Coefficients for variable no. 2: absorbant_pad
+- variable omitted (reference category) -
+------------------------------------------------------------------
+Coefficients for variable no. 3: blanket
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept)  -0.3874     0.3652  -1.061    0.289
+------------------------------------------------------------------
+Coefficients for variable no. 4: cardboard
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept)   0.1006     0.3539   0.284    0.776
+------------------------------------------------------------------
+Coefficients for variable no. 5: towel
+            Estimate Std. Error z value Pr(>|z|)
+(Intercept)  -0.3083     0.3636  -0.848    0.396
+------------------------------------------------------------------
+
+PRECISION MODEL:
+------------------------------------------------------------------
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)   3.2071     0.2586    12.4   <2e-16 ***
+------------------------------------------------------------------
+Significance codes: 0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Log-likelihood: 185.1 on 5 df (37 BFGS + 2 NR Iterations)
+AIC: -360.2, BIC: -357.4
+Number of Observations: 13
+Links: Logit (Means) and Log (Precision)
+Parametrization: alternative
+

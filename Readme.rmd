@@ -1,8 +1,10 @@
 ---
 title: "Readme"
-output:
-  html_document: default
-  pdf_document: default
+output: 
+  rmarkdown::github_document :
+    toc: true
+    toc_depth: 2
+    number_sections: true
 date: "`r Sys.Date()`"
 ---
 
@@ -11,13 +13,13 @@ library(skimr)
 library(tidyverse)
 ```
 
-## Intro
+# Intro
 
 This repository contains the raw and preprocessed data, as well as the code to run Dirichlet regression models to analyze the proportion of time cats spent on different textiles over three days. The data preprocessing is done in the script `data_prep.R`, and the model fitting is done in the scripts `run_model.R`, `run_model_loop.R`, and `run_random_model.R
 
-## Data format
+# Data format
 
-### Raw data
+## Raw data
 
 The file `data/textile_df.csv` contains the raw data for this project. Below, we list some diagnostics for this file.
 
@@ -30,14 +32,14 @@ skim(textile_df)
 unique(textile_df$textile)
 ```
 
-### Raw data variables
+## Raw data variables
 
 + `cat`: Identifier for each cat.
 + `day`: Day number (1 to 3).
 + `textile`: Type of textile, "absorbant pad", "blanket", "cardboard", or "towel"
 + `quadrant`: For each cat and each day, the textiles were presented in different quadrants. This is given by the variable `quadrant`.
 
-## Data preprocessing
+# Data preprocessing
 
 The data in `data/textile_df.csv` is preprocessed using the script `data_prep.R`. The preprocessed data is saved in `data/prepared.csv`. This script this code creates a new "textile type" called "floor" which contains the proportion of time each cat spent on the floor for each day. This is needed as the downstream analyses requires a data file that contains the proportions for all five categories (four textiles + floor) for each cat and each day.
 
@@ -52,7 +54,7 @@ names(prepared_df)
 skim(prepared_df)
 ```
 
-## Data processing
+# Data processing
 
 The script `run_model_loop.R` fits Dirichlet regression models for each day separately (where day is 1, or 3, denoting the first, second or third experimental day for a given cat). 
 

@@ -11,6 +11,10 @@ library(skimr)
 library(tidyverse)
 ```
 
+## Intro
+
+This repository contains the raw and preprocessed data, as well as the code to run Dirichlet regression models to analyze the proportion of time cats spent on different textiles over three days. The data preprocessing is done in the script `data_prep.R`, and the model fitting is done in the scripts `run_model.R`, `run_model_loop.R`, and `run_random_model.R
+
 ## Data format
 
 ### Raw data
@@ -48,5 +52,18 @@ names(prepared_df)
 skim(prepared_df)
 ```
 
+## Data processing
+
+The script `run_model_loop.R` fits Dirichlet regression models for each day separately (where day is 1, or 3, denoting the first, second or third experimental day for a given cat). 
+
+It excludes cats that spent more than 85% of their time on the floor on each day. In other words, only cats that spend at least 15% of their time on textiles on at least one day are included in the analysis.
+
+The call for fitting the regression model is the following:
+
+`model <- DirichReg(comp ~ 1, data = day_data, model = "alternative", base = base)`
+
+The variable `day_data` contains the data for a single day for all selected cats. It fits a model with only an intercept term, using the "alternative" parameterization of the Dirichlet regression model. The reference category is set to "absorbant_pad". Therefore, it estimates the log-ratio of the mean proportion of time spent on each textile type (floor, blanket, cardboard, towel) relative to the mean proportion of time spent on the absorbant pad. 
+
+The model summaries are saved as text files in the `output` directory, and the coefficients from all models are combined into a single CSV file `output/coefficients.csv`.
 
 

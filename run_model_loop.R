@@ -3,9 +3,10 @@ library(readr)
 library(tidyverse)
 
 # Parameters
-floor_threshold <- 0.85
-comp_cols <- c("floor", "absorbant_pad", "blanket", "cardboard", "towel")
-base <- 2
+
+floor_threshold <- 0.85 # Cats with at least this proportion of floor contact are excluded
+comp_cols <- c("floor", "absorbant_pad", "blanket", "cardboard", "towel") # Columns used as Dirichlet components
+base <- 2 # Reference category for Dirichlet regression, set to "absorbant_pad"
 
 # Load and prepare data
 data <- read_csv("data/prepared.csv")
@@ -18,6 +19,13 @@ selected_cats <- data %>%
   filter(prop_floor < floor_threshold) %>%
   pull(cat) %>%
   droplevels()
+
+
+# Print excluded cats, the total number of cats and the number of selected cats
+excluded_cats <- setdiff(levels(data$cat), levels(selected_cats))
+cat("Excluded cats (floor contact >= ", floor_threshold, "): ", paste(excluded_cats, collapse = ", "), "\n", sep = "")
+cat("Total number of cats: ", length(levels(data$cat)), "\n")
+cat("Number of selected cats: ", length(levels(selected_cats)), "\n")
 
 # Filter main data
 data <- filter(data, cat %in% selected_cats)
@@ -49,3 +57,4 @@ for (day_id in 1:3) {
 }
 
 write_csv(all_coefs, "output/coefficients.csv")
+

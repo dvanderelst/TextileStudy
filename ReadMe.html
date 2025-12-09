@@ -365,6 +365,15 @@ display: none;
 ## ✖ dplyr::filter() masks stats::filter()
 ## ✖ dplyr::lag()    masks stats::lag()
 ## ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+<div id="intro" class="section level2">
+<h2>Intro</h2>
+<p>This repository contains the raw and preprocessed data, as well as
+the code to run Dirichlet regression models to analyze the proportion of
+time cats spent on different textiles over three days. The data
+preprocessing is done in the script <code>data_prep.R</code>, and the
+model fitting is done in the scripts <code>run_model.R</code>,
+<code>run_model_loop.R</code>, and `run_random_model.R</p>
+</div>
 <div id="data-format" class="section level2">
 <h2>Data format</h2>
 <div id="raw-data" class="section level3">
@@ -957,6 +966,28 @@ head(prepared_df)</code></pre>
 </tr>
 </tbody>
 </table>
+</div>
+<div id="data-processing" class="section level2">
+<h2>Data processing</h2>
+<p>The script <code>run_model_loop.R</code> fits Dirichlet regression
+models for each day separately (where day is 1, or 3, denoting the
+first, second or third experimental day for a given cat).</p>
+<p>It excludes cats that spent more than 85% of their time on the floor
+on each day. In other words, only cats that spend at least 15% of their
+time on textiles on at least one day are included in the analysis.</p>
+<p>The call for fitting the regression model is the following:</p>
+<p><code>model &lt;- DirichReg(comp ~ 1, data = day_data, model = &quot;alternative&quot;, base = base)</code></p>
+<p>The variable <code>day_data</code> contains the data for a single day
+for all selected cats. It fits a model with only an intercept term,
+using the “alternative” parameterization of the Dirichlet regression
+model. The reference category is set to “absorbant_pad”. Therefore, it
+estimates the log-ratio of the mean proportion of time spent on each
+textile type (floor, blanket, cardboard, towel) relative to the mean
+proportion of time spent on the absorbant pad.</p>
+<p>The model summaries are saved as text files in the
+<code>output</code> directory, and the coefficients from all models are
+combined into a single CSV file
+<code>output/coefficients.csv</code>.</p>
 </div>
 
 

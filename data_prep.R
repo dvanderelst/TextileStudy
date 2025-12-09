@@ -4,10 +4,27 @@ library(dplyr)
 
 # ---- load data ----
 df <- read_csv("data/textile_df.csv")
-df$textile[df$textile == "absorbant pad"] <- "absorbant_pad"
+df$textile[df$textile == "absorbant pad"] <- "absorbant_pad" # replace space with underscore
+
+
+# ---- Get the number of data rows per cat, textile and day
+
+# Create a table with cats and days as two columns
+# Use textile as column names, and fill with number of rows
+# This is for diagnostic purposes only
+df_counts <- pivot_wider(
+  df %>% group_by(cat, day, textile) %>% summarise(n = n()),
+  names_from = textile,
+  values_from = n,
+  values_fill = 0
+)
 
 # ---- Compute floor proportion ----
+# This code creates a new "textile type" called "floor" 
+# which contains the proportion of time each cat spent on the floor for each day. 
 df_sums <- summarise(group_by(df, cat, day), prop_tot_sum = sum(prop_tot))
+
+
 floor_data <- data.frame(
   cat = df_sums$cat,
   day = df_sums$day,

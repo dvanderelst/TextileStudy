@@ -7,6 +7,7 @@ output:
     number_sections: true
 date: "`r Sys.Date()`"
 ---
+<!-- This R Markdown file generates Readme.md when rendered -->
 
 ```{r, echo=FALSE, include=FALSE}
 library(skimr)
